@@ -56,7 +56,7 @@ export const portfolioData = {
       skills: [
         { name: "Ruby on Rails (Rails 3+ to Rails 8+)", tag: "Primary Web Stack", icon: "fa-solid fa-gem" },
         { name: "Python (FastAPI, AsyncIO, Scraping)", tag: "Utility & Core AI", icon: "fa-brands fa-python" },
-        { name: "Java (Spring Boot / MVC)", tag: "Enterprise Core", icon: "fa-brands fa-java" },
+        { name: "Java (Spring Boot), Go", tag: "Enterprise Core", icon: "fa-brands fa-java" },
         { name: "PostgreSQL & SQLite", tag: "Databases", icon: "fa-solid fa-database" },
         { name: "Docker & Container Workflows", tag: "DevOps", icon: "fa-brands fa-docker" },
         { name: "Test-Driven Development (TDD / RSpec)", tag: "Quality Assurance", icon: "fa-solid fa-vial-circle-check" }
