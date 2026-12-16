@@ -94,7 +94,7 @@ export const portfolioData = {
     {
       id: "tjgo-unified",
       statusColor: "cyan",
-      role: "LEAD SOFTWARE ENGINEER",
+      role: "LEAD SOFTWARE ENGINEER & IT RISK MANAGER",
       formerRole: "Progression: Software Engineer & IT Risk Manager (until May 2026)",
       company: "Court of Justice of the State of Goiás (TJGO)",
       period: "Feb 2025 - Present",
@@ -185,15 +185,6 @@ export const portfolioData = {
       location: "Goiânia, BR",
       statusTag: "IN PROGRESS",
       focus: "IT Governance (ITIL/COBIT), Public Systems Architecture, Strategic Tech Alignment"
-    },
-    {
-      degreeType: "MASTER OF SCIENCE (M.SC.) CANDIDATE",
-      title: "High-Performance Computing (HPC) & AI",
-      institution: "Federal University of Goiás (UFG)",
-      period: "2027 (Scheduled)",
-      location: "Goiânia, BR",
-      statusTag: "SCHEDULED",
-      focus: "GPU Parallelization, CUDA C/C++, Diffusion Models, Flow Matching & Neural Scaling"
     }
   ],
 
@@ -296,7 +287,7 @@ export const portfolioData = {
       id: "personal-gear",
       title: "Workstation & Hardware",
       badge: "HARDWARE DEPLOYED",
-      description: "Curated minimalist and high-mobility workstation focused on compact, portable peripherals with a clean wireless footprint. Running development workflows through Linux via WSL2 on Windows, with plans to introduce a dedicated secondary laptop to physically separate engineering and personal environments.",
+      description: "Compact setup built for portability. I run my dev environment on Linux via WSL2 on Windows, with plans to add a second laptop to keep them separated.",
       items: [
         {
           label: "Notebook & Environment",
@@ -305,7 +296,7 @@ export const portfolioData = {
           details: [
             "Display: 14-inch IPS WQXGA (2560 x 1600) · 165Hz",
             "Hardware: Intel Core i7-12700H · 16GB LPDDR5 RAM · 1TB SSD",
-            "GPU: NVIDIA GeForce RTX 3060",
+            "GPU: NVIDIA GeForce RTX 3060 Laptop",
             "OS: Windows 11 / Linux (WSL2)"
           ]
         },
@@ -315,9 +306,9 @@ export const portfolioData = {
           name: "Compact Gear & Display",
           details: [
             "Monitor: TCL 25G64 25\" Fast IPS QD-Mini LED (FHD · 300Hz · 1ms)",
-            "Mouse: Logitech G305 LIGHTSPEED (Wireless) & G203 (Wired)",
+            "Mouse: Logitech G305 LIGHTSPEED (Wireless)",
             "Mousepad: Fallen Pantera V2 Speed++",
-            "Keyboard: Logitech K380 Multi-Device Wireless",
+            "Keyboard: PCYES ZOT Mechanical (Red) 60%",
             "Gamepads: 2x 8BitDo Ultimate 2C (Mint & Transparent Black)",
             "Audio: JBL Quantum 360 Wireless (Headset) & JBL Wave Buds 2"
           ]
@@ -329,7 +320,7 @@ export const portfolioData = {
       title: "Gaming Telemetry",
       badge: "STEAM NODE",
       steamUrl: "https://steamcommunity.com/id/Kaizenhauer",
-      description: "Enthusiast gamer drawn to deep mechanics, high skill ceilings, and tactical discipline in competitive titles, paired with emergent narratives in expansive open worlds. Strong affinity for complex grand strategy systems, calculated turn-based decision making, and high-tempo, atmospheric roguelikes driven by kinetic action and build synergies.",
+      description: "Gamer who enjoys open-world RPGs, grand strategy and turn-based games, atmospheric roguelikes, and competitive systems.",
       recommendedGames: [
         {
           category: "Immersive Adventures",

@@ -10,9 +10,9 @@ export function renderFooter(container, data) {
   const footerHtml = `
     <footer class="cyber-footer">
       <div class="container footer-content">
-        
+
         <div class="footer-brand-meta">
-          <p>&copy; ${currentYear} ${profile.fullName}. Software Engineer &bull; AI & HPC Researcher.</p>
+          <p>&copy; ${currentYear} ${profile.fullName}. Software Engineer &bull; AI Researcher.</p>
         </div>
 
         <div class="footer-actions">
