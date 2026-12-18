@@ -66,14 +66,6 @@ export function renderExperience(container, data) {
               </div>
             </div>
           </div>
-
-          <div class="exp-card-footer" aria-hidden="true">
-            <div class="exp-footer-handle">
-              <svg class="exp-footer-icon" viewBox="0 0 32 8" width="32" height="8" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="2 1.5 16 6.5 30 1.5"></polyline>
-              </svg>
-            </div>
-          </div>
         </div>
       </div>
     `;

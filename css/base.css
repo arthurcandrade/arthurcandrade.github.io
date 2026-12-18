@@ -13,13 +13,13 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.75rem;
+  scroll-padding-top: 4.25rem;
   color-scheme: dark;
 }
 
 section,
 [id] {
-  scroll-margin-top: 4.75rem;
+  scroll-margin-top: 4.25rem;
 }
 
 /* Floating Quick FX Mode Toggle (Bottom-Right Corner) */
@@ -90,6 +90,26 @@ html.fx-eco .bg-hologram-wrap,
 body.fx-eco .bg-hologram-wrap {
   display: none !important;
   opacity: 0 !important;
+}
+
+html.fx-eco .cyber-card,
+body.fx-eco .cyber-card,
+html.fx-eco .skill-category-card,
+body.fx-eco .skill-category-card,
+html.fx-eco .edu-card,
+body.fx-eco .edu-card,
+html.fx-eco .cert-card,
+body.fx-eco .cert-card,
+html.fx-eco .personal-detail-card,
+body.fx-eco .personal-detail-card,
+html.fx-eco .hero-contact-link,
+body.fx-eco .hero-contact-link,
+html.fx-eco .hero-realm-btn,
+body.fx-eco .hero-realm-btn,
+html.fx-eco .floating-realm-pill,
+body.fx-eco .floating-realm-pill {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 /* Ensure progress bar remains at a clean static 82% */
@@ -242,17 +262,18 @@ body {
   box-shadow: 0 0 10px var(--neon-cyan);
 }
 
-/* High-Performance Cybernetic Card (Zero Backdrop Blur Jank) */
+/* High-Performance Cybernetic Card (Translucent Open-Concept) */
 .cyber-card {
   position: relative;
   background: var(--bg-card);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: 1px solid var(--border-cyan);
   clip-path: polygon(0 0,
       calc(100% - 14px) 0,
       100% 14px,
       100% 100%,
-      14px 100%,
-      0 calc(100% - 14px));
+      0 100%);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
@@ -550,6 +571,18 @@ body {
 }
 
 /* Portal Realm Transitions */
+@keyframes portalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .portal-realm-view {
   transition: opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1), transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   width: 100%;
@@ -561,6 +594,7 @@ body {
   gap: 4.25rem;
   opacity: 1;
   transform: translateY(0);
+  animation: portalFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .portal-realm-view.hidden-view {

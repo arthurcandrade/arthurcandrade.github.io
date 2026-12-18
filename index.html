@@ -12,12 +12,12 @@
   </script>
 
   <!-- Primary Meta Tags -->
-  <title>Arthur Andrade | About Me</title>
-  <meta name="title" content="Arthur Andrade | About Me">
+  <title>Arthur Andrade</title>
+  <meta name="title" content="Arthur Andrade">
   <meta name="description"
-    content="Software Engineer & AI Researcher specializing in Distributed Systems, Generative AI (LLMs, RAG, Diffusion Models, Flow Matching), and High-Performance Computing (HPC).">
+    content="Software Engineer & AI Researcher specializing in Distributed Systems, Generative AI (LLMs, RAG, Diffusion Models, Flow Matching), and Cybersecurity & Data Governance.">
   <meta name="keywords"
-    content="Arthur Cavalcante de Andrade, Software Engineer, AI Researcher, Deep Learning, Diffusion Models, Flow Matching, HPC, RAG, Python, FastAPI, Java, Spring Boot, Graph Theory, TJGO">
+    content="Arthur Cavalcante de Andrade, Software Engineer, AI Researcher, Deep Learning, Diffusion Models, Flow Matching, RAG, Python, Ruby on Rails, Java, Spring Boot, Graph Theory, TJGO">
   <meta name="author" content="Arthur Cavalcante de Andrade">
   <meta name="robots" content="index, follow">
 
@@ -30,13 +30,13 @@
   <meta property="og:url" content="https://arthurcandrade.github.io/">
   <meta property="og:title" content="Arthur Cavalcante de Andrade">
   <meta property="og:description"
-    content="Software Engineer & AI Researcher specializing in Distributed Systems, Generative AI (LLMs, RAG, Diffusion Models, Flow Matching), and High-Performance Computing (HPC).">
+    content="Software Engineer & AI Researcher specializing in Distributed Systems, Generative AI (LLMs, RAG, Diffusion Models, Flow Matching), and Cybersecurity & Data Governance.">
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:title" content="Arthur Cavalcante de Andrade">
   <meta property="twitter:description"
-    content="Software Engineer & AI Researcher specializing in Distributed Systems, Generative AI (LLMs, RAG, Diffusion Models, Flow Matching), and High-Performance Computing (HPC).">
+    content="Software Engineer & AI Researcher specializing in Distributed Systems, Generative AI (LLMs, RAG, Diffusion Models, Flow Matching), and Cybersecurity & Data Governance.">
 
   <!-- Google Fonts: Orbitron (tech), Share Tech Mono (HUD), Inter (clean UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,7 +53,6 @@
   <!-- Componentized Cyberpunk Stylesheet Architecture -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/hero.css">
   <link rel="stylesheet" href="css/components/skills.css">
   <link rel="stylesheet" href="css/components/experience.css">
@@ -62,7 +61,6 @@
   <link rel="stylesheet" href="css/components/projects.css">
   <link rel="stylesheet" href="css/components/personal.css">
   <link rel="stylesheet" href="css/components/side-guide.css">
-  <link rel="stylesheet" href="css/components/footer.css">
 </head>
 
 <body class="grid-bg">
@@ -75,21 +73,18 @@
   <!-- Matrix Rain Canvas Background -->
   <canvas id="matrix-canvas"></canvas>
 
-  <!-- Mount: Top HUD Header -->
-  <div id="header-mount"></div>
-
   <!-- Mount: Lateral HUD Section Guide (Scroll Spy) -->
   <div id="side-guide-mount"></div>
 
   <!-- Main Content Layout -->
-  <main class="container relative z-10"
-    style="display: flex; flex-direction: column; padding-top: 2rem; padding-bottom: 1.5rem;">
+  <main id="main-layout" class="container relative z-10 is-landing"
+    style="display: flex; flex-direction: column; padding-top: 4.5rem; padding-bottom: 3rem;">
+
+    <!-- Shared Opening Hero & Mode Switcher -->
+    <div id="hero-mount"></div>
 
     <!-- REALM 01: PROFESSIONAL (Engineering, Systems & Academic CV) -->
-    <div id="realm-professional" class="portal-realm-view active-view">
-      <!-- Mount: Hero Profile & Systems Telemetry -->
-      <div id="hero-mount"></div>
-
+    <div id="realm-professional" class="portal-realm-view hidden-view">
       <!-- Mount: Skills Matrix -->
       <div id="skills-mount"></div>
 
@@ -113,9 +108,6 @@
     </div>
 
   </main>
-
-  <!-- Mount: Cyber Telemetry Footer -->
-  <div id="footer-mount"></div>
 
   <!-- Floating Quick FX Mode Toggle (Bottom-Right Corner) -->
   <button id="btn-fx-toggle" class="floating-fx-btn fx-active" type="button" aria-label="Toggle Matrix FX Animation"

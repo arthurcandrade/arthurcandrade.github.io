@@ -23,12 +23,11 @@ export function renderPersonalHub(container, data) {
           <div>
             <div style="display: flex; align-items: center; gap: 0.65rem;">
               <h2 class="section-heading">${gear.title}</h2>
-              <span class="badge badge-yellow" style="font-size: 0.65rem;">${gear.badge}</span>
             </div>
           </div>
         </div>
 
-        <div class="cyber-card personal-detail-card">
+        <div class="personal-detail-card yellow-accent">
           <p class="personal-card-desc">${gear.description}</p>
 
           <div class="personal-items-grid ${gear.items && gear.items.length <= 2 ? 'two-cols' : ''}">
@@ -57,26 +56,102 @@ export function renderPersonalHub(container, data) {
         </div>
       </section>
 
-      <!-- Section 3: Gaming Telemetry -->
-      <section id="personal-gaming" class="personal-section">
-        <div class="section-title-wrap">
-          <div class="section-accent-bar magenta"></div>
-          <div>
-            <div style="display: flex; align-items: center; gap: 0.65rem;">
-              <h2 class="section-heading">${gaming.title}</h2>
-              <span class="badge badge-magenta" style="font-size: 0.65rem;">${gaming.badge}</span>
+      <!-- Section 3: Music & Creation (Green Aesthetic + Favorite Artists Carousel) -->
+      <section id="personal-music" class="personal-section">
+        <div class="section-title-wrap personal-section-header">
+          <div class="personal-header-left">
+            <div class="section-accent-bar green"></div>
+            <div>
+              <h2 class="section-heading">${music.title}</h2>
+            </div>
+          </div>
+          <a href="${music.spotifyUrl}" target="_blank" rel="noopener noreferrer" class="cyber-button-sm green" title="Open Spotify Profile">
+            <i class="fa-brands fa-spotify"></i>
+            <span>SPOTIFY PROFILE</span>
+          </a>
+        </div>
+
+        <div class="personal-detail-card green-accent">
+          <p class="personal-card-desc">${music.description}</p>
+
+          <!-- 1. Top Music Artists Carousel (Unified Format) -->
+          <div class="artists-clean-section" id="artists-clean-section">
+            <div class="artists-clean-header">
+              <div class="artists-clean-title">
+                <span>TOP RECENT ARTISTS</span>
+              </div>
+              <div class="artists-carousel-toolbar">
+                <span class="artists-carousel-counter" id="artists-carousel-counter">1-5 / 10</span>
+                <div class="artists-nav-group">
+                  <button class="artists-nav-icon-btn prev" id="ah-prev-btn" type="button" aria-label="Previous artists" title="Previous 5 artists">
+                    <i class="fa-solid fa-chevron-left"></i>
+                  </button>
+                  <button class="artists-nav-icon-btn next" id="ah-next-btn" type="button" aria-label="Next artists" title="Next 5 artists">
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Viewport & Hardware-Accelerated Sliding Track -->
+            <div class="artists-carousel-viewport" id="artist-carousel-viewport">
+              <div class="artists-carousel-track" id="artist-carousel-track">
+                <!-- Dynamically populated with clean artist cards -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Home Studio Hardware & Instruments Grid (Clean & Direct) -->
+          <div class="studio-gear-section">
+            <div class="studio-gear-header">
+              <div class="studio-gear-title">
+                <span>HOME STUDIO GEAR & INSTRUMENTS</span>
+              </div>
+            </div>
+
+            <div class="studio-gear-grid">
+              ${(music.studioGear || []).map(gear => `
+                <div class="studio-gear-card">
+                  <div class="studio-gear-img-wrap">
+                    <span class="studio-gear-cat-badge">${gear.category}</span>
+                    <img src="${gear.image}" alt="${gear.name}" class="studio-gear-img" loading="lazy" onerror="this.classList.add('img-error');" />
+                    <div class="studio-gear-icon-fallback" aria-hidden="true" title="${gear.name}">
+                      <i class="${gear.icon}"></i>
+                    </div>
+                  </div>
+                  <div class="studio-gear-info">
+                    <span class="studio-gear-name">${gear.name}</span>
+                    <span class="studio-gear-edition">${gear.edition}</span>
+                  </div>
+                </div>
+              `).join('')}
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="cyber-card personal-detail-card">
+      <!-- Section 4: Gaming Telemetry -->
+      <section id="personal-gaming" class="personal-section">
+        <div class="section-title-wrap personal-section-header">
+          <div class="personal-header-left">
+            <div class="section-accent-bar magenta"></div>
+            <div>
+              <h2 class="section-heading">${gaming.title}</h2>
+            </div>
+          </div>
+          <a href="${gaming.steamUrl}" target="_blank" rel="noopener noreferrer" class="cyber-button-sm magenta" title="Open Steam Profile">
+            <i class="fa-brands fa-steam"></i>
+            <span>STEAM PROFILE</span>
+          </a>
+        </div>
+
+        <div class="personal-detail-card magenta-accent">
           <p class="personal-card-desc">${gaming.description}</p>
 
           ${gaming.recommendedGames && gaming.recommendedGames.length ? `
             <div class="gaming-recommended-section" id="gaming-recommended-section">
               <div class="gaming-recommended-header">
                 <div class="gaming-recommended-title">
-                  <i class="fa-solid fa-gamepad text-magenta"></i>
                   <span>RECOMMENDED TITLES</span>
                 </div>
                 <div class="gaming-carousel-toolbar">
@@ -133,96 +208,6 @@ export function renderPersonalHub(container, data) {
               </div>
             </div>
           ` : ''}
-
-          <div style="display: flex; align-items: center; justify-content: flex-end; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.06);">
-            <a href="${gaming.steamUrl}" target="_blank" rel="noopener noreferrer" class="cyber-button-sm magenta">
-              <i class="fa-brands fa-steam"></i>
-              <span>STEAM PROFILE</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 4: Music & Audio Synthesis (Green Aesthetic + Favorite Artists Carousel) -->
-      <section id="personal-music" class="personal-section">
-        <div class="section-title-wrap">
-          <div class="section-accent-bar green"></div>
-          <div>
-            <div style="display: flex; align-items: center; gap: 0.65rem;">
-              <h2 class="section-heading">${music.title}</h2>
-              <span class="badge badge-green" style="font-size: 0.65rem;">${music.badge}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="cyber-card green-variant personal-detail-card">
-          <p class="personal-card-desc">${music.description}</p>
-
-          <!-- 1. Top Music Artists Carousel (Unified Format) -->
-          <div class="artists-clean-section" id="artists-clean-section">
-            <div class="artists-clean-header">
-              <div class="artists-clean-title">
-                <i class="fa-solid fa-headphones text-green"></i>
-                <span>TOP RECENT ARTISTS</span>
-                <span class="badge badge-green" style="font-size: 0.62rem;">SPOTIFY</span>
-              </div>
-              <div class="artists-carousel-toolbar">
-                <span class="artists-carousel-counter" id="artists-carousel-counter">1-5 / 10</span>
-                <div class="artists-nav-group">
-                  <button class="artists-nav-icon-btn prev" id="ah-prev-btn" type="button" aria-label="Previous artists" title="Previous 5 artists">
-                    <i class="fa-solid fa-chevron-left"></i>
-                  </button>
-                  <button class="artists-nav-icon-btn next" id="ah-next-btn" type="button" aria-label="Next artists" title="Next 5 artists">
-                    <i class="fa-solid fa-chevron-right"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Viewport & Hardware-Accelerated Sliding Track -->
-            <div class="artists-carousel-viewport" id="artist-carousel-viewport">
-              <div class="artists-carousel-track" id="artist-carousel-track">
-                <!-- Dynamically populated with clean artist cards -->
-              </div>
-            </div>
-          </div>
-
-          <!-- 2. Home Studio Hardware & Instruments Grid (Clean & Direct) -->
-          <div class="studio-gear-section">
-            <div class="studio-gear-header">
-              <div class="studio-gear-title">
-                <i class="fa-solid fa-guitar text-green"></i>
-                <span>HOME STUDIO GEAR & INSTRUMENTS</span>
-              </div>
-              <span class="badge badge-green" style="font-size: 0.62rem;">MY SETUP</span>
-            </div>
-
-            <div class="studio-gear-grid">
-              ${(music.studioGear || []).map(gear => `
-                <div class="studio-gear-card">
-                  <div class="studio-gear-img-wrap">
-                    <span class="studio-gear-cat-badge">${gear.category}</span>
-                    <img src="${gear.image}" alt="${gear.name}" class="studio-gear-img" loading="lazy" onerror="this.classList.add('img-error');" />
-                    <div class="studio-gear-icon-fallback" aria-hidden="true" title="${gear.name}">
-                      <i class="${gear.icon}"></i>
-                    </div>
-                  </div>
-                  <div class="studio-gear-info">
-                    <span class="studio-gear-name">${gear.name}</span>
-                    <span class="studio-gear-edition">${gear.edition}</span>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-
-          <div style="display: flex; align-items: center; justify-content: flex-end; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.06);">
-            <a href="${music.spotifyUrl}" target="_blank" rel="noopener noreferrer" class="cyber-button-sm green" title="Open Spotify Profile">
-              <i class="fa-brands fa-spotify"></i>
-              <span>SPOTIFY PROFILE</span>
-            </a>
-          </div>
         </div>
       </section>
 
@@ -234,12 +219,11 @@ export function renderPersonalHub(container, data) {
             <div>
               <div style="display: flex; align-items: center; gap: 0.65rem;">
                 <h2 class="section-heading">${cinema.title}</h2>
-                <span class="badge badge-cyan" style="font-size: 0.65rem;">${cinema.badge}</span>
               </div>
             </div>
           </div>
 
-          <div class="cyber-card personal-detail-card">
+          <div class="personal-detail-card cyan-accent">
             <p class="personal-card-desc">${cinema.description}</p>
 
             <!-- 1. Top Movies (Top 10 Carousel) -->
@@ -247,9 +231,7 @@ export function renderPersonalHub(container, data) {
               <div class="cinema-subsection" id="cinema-movies-subsection">
                 <div class="cinema-sub-header">
                   <div class="cinema-sub-title">
-                    <i class="fa-solid fa-film text-cyan"></i>
                     <span>MOVIES</span>
-                    <span class="badge badge-cyan" style="font-size: 0.62rem;">TOP 10</span>
                   </div>
                   <div class="cinema-carousel-toolbar">
                     <span class="cinema-carousel-counter" id="movies-carousel-counter">1-5 / 10</span>
@@ -295,7 +277,6 @@ export function renderPersonalHub(container, data) {
               <div class="cinema-subsection series-carousel-section" id="series-carousel-section">
                 <div class="cinema-sub-header">
                   <div class="cinema-sub-title">
-                    <i class="fa-solid fa-tv text-cyan"></i>
                     <span>TOP SERIES</span>
                   </div>
                   <div class="series-carousel-toolbar">
@@ -551,7 +532,7 @@ function setupArtistsCarousel(container) {
   }, { passive: true });
 
   // Realm change alignment
-  window.addEventListener('portal:realmchange', (e) => {
+  window.addEventListener('portal:realmsync', (e) => {
     if (e.detail?.realm === 'personal') {
       setTimeout(() => {
         applyTransform();
@@ -769,7 +750,7 @@ function setupGamingCarousel(container) {
   });
 
   window.addEventListener('resize', updateActiveState, { passive: true });
-  window.addEventListener('portal:realmchange', (e) => {
+  window.addEventListener('portal:realmsync', (e) => {
     if (e.detail?.realm === 'personal') {
       setTimeout(updateActiveState, 80);
     }
@@ -869,7 +850,7 @@ function setupSeriesCarousel(container) {
   });
 
   window.addEventListener('resize', updateActiveState, { passive: true });
-  window.addEventListener('portal:realmchange', (e) => {
+  window.addEventListener('portal:realmsync', (e) => {
     if (e.detail?.realm === 'personal') {
       setTimeout(updateActiveState, 80);
     }

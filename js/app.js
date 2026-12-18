@@ -5,9 +5,7 @@
 
 import { portfolioData } from './data/portfolio-data.js';
 import { MatrixRain } from './modules/matrix-rain.js';
-import { HudClock } from './modules/hud-clock.js';
 
-import { renderHeader } from './components/Header.js';
 import { renderHero } from './components/Hero.js';
 import { renderSkills } from './components/Skills.js';
 import { renderExperience } from './components/Experience.js';
@@ -16,14 +14,12 @@ import { renderHonors } from './components/Honors.js';
 import { renderProjects } from './components/Projects.js';
 import { renderPersonalHub } from './components/PersonalHub.js';
 import { renderSideGuide } from './components/SideGuide.js';
-import { renderFooter } from './components/Footer.js';
 
 class PortfolioApp {
   constructor() {
     this.data = portfolioData;
     this.matrixRain = null;
-    this.hudClock = null;
-    this.activeRealm = 'professional';
+    this.activeRealm = 'landing';
   }
 
   init() {
@@ -51,7 +47,6 @@ class PortfolioApp {
       }
     };
 
-    mount('#header-mount', renderHeader);
     mount('#hero-mount', renderHero);
     mount('#skills-mount', renderSkills);
     mount('#experience-mount', renderExperience);
@@ -59,7 +54,6 @@ class PortfolioApp {
     mount('#honors-mount', renderHonors);
     mount('#projects-mount', renderProjects);
     mount('#personal-mount', renderPersonalHub);
-    mount('#footer-mount', renderFooter);
     mount('#side-guide-mount', (el) => renderSideGuide(el, this.activeRealm));
   }
 
@@ -91,48 +85,56 @@ class PortfolioApp {
       });
       updateFxUI(this.matrixRain.getState());
     }
-
-    // HUD Live Clock
-    this.hudClock = new HudClock('sys-clock');
-    this.hudClock.init();
   }
 
   setupRealmOrchestration() {
+    const mainLayout = document.getElementById('main-layout');
     const realmProf = document.getElementById('realm-professional');
     const realmPers = document.getElementById('realm-personal');
 
     const switchRealm = (realmName, targetHash = null, updateUrl = true) => {
+      const isLanding = realmName === 'landing';
       this.activeRealm = realmName;
       const isProf = realmName === 'professional';
+      const isPers = realmName === 'personal';
 
-      if (realmProf && realmPers) {
-        if (isProf) {
-          realmPers.classList.remove('active-view');
-          realmPers.classList.add('hidden-view');
-          realmProf.classList.remove('hidden-view');
-          realmProf.classList.add('active-view');
-        } else {
-          realmProf.classList.remove('active-view');
-          realmProf.classList.add('hidden-view');
-          realmPers.classList.remove('hidden-view');
-          realmPers.classList.add('active-view');
-        }
+      document.body.classList.toggle('is-landing', isLanding);
+      if (mainLayout) {
+        mainLayout.classList.toggle('is-landing', isLanding);
       }
 
-      // Synchronize Header UI state
+      if (realmProf && realmPers) {
+        realmProf.classList.toggle('active-view', isProf);
+        realmProf.classList.toggle('hidden-view', !isProf);
+        realmPers.classList.toggle('active-view', isPers);
+        realmPers.classList.toggle('hidden-view', !isPers);
+      }
+
+      // Synchronize Hero & Floating Pill UI state
       if (window.__setPortalRealmUI) {
         window.__setPortalRealmUI(realmName, false);
       }
 
-      // Update URL hash without triggering extra scroll
+      // Notify SideGuide and PersonalHub carousels on every realm transition (including deep links & popstate)
+      window.dispatchEvent(new CustomEvent('portal:realmsync', {
+        detail: { realm: realmName }
+      }));
+
+      // Update URL hash cleanly (pushState so browser Back returns naturally)
       if (updateUrl) {
-        const targetUrl = targetHash || `#${realmName}`;
-        if (window.location.hash !== targetUrl) {
-          history.replaceState(null, '', targetUrl);
+        if (isLanding) {
+          if (window.location.hash) {
+            history.pushState({ realm: 'landing' }, '', window.location.pathname + window.location.search);
+          }
+        } else {
+          const targetUrl = targetHash || `#${realmName}`;
+          if (window.location.hash !== targetUrl) {
+            history.pushState({ realm: realmName }, '', targetUrl);
+          }
         }
       }
 
-      if (targetHash) {
+      if (!isLanding && targetHash) {
         setTimeout(() => {
           const targetEl = document.querySelector(targetHash);
           if (targetEl) {
@@ -177,6 +179,10 @@ class PortfolioApp {
         return { realm: 'personal', targetHash: window.location.hash };
       }
 
+      if (hash.startsWith('#hero')) {
+        return { realm: 'landing', targetHash: null };
+      }
+
       if (
         hash.startsWith('#professional') || 
         hash.startsWith('#/professional') || 
@@ -184,20 +190,18 @@ class PortfolioApp {
         hash.startsWith('#experience') || 
         hash.startsWith('#education') || 
         hash.startsWith('#honors') || 
-        hash.startsWith('#projects') || 
-        hash.startsWith('#hero')
+        hash.startsWith('#projects')
       ) {
         return { realm: 'professional', targetHash: window.location.hash };
       }
 
-      return { realm: this.activeRealm || 'professional', targetHash: null };
+      return { realm: 'landing', targetHash: null };
     };
 
-    // Listen to Header Realm button event
+    // Listen to Realm switcher event
     window.addEventListener('portal:realmchange', (e) => {
-      const realm = e.detail?.realm || 'professional';
+      const realm = e.detail?.realm || 'landing';
       switchRealm(realm, null, true);
-      // Smooth scroll to top of content
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
@@ -220,8 +224,7 @@ class PortfolioApp {
                            hash.startsWith('#experience') || 
                            hash.startsWith('#education') || 
                            hash.startsWith('#honors') || 
-                           hash.startsWith('#projects') || 
-                           hash.startsWith('#hero');
+                           hash.startsWith('#projects');
 
       if (isPersonalTarget && this.activeRealm !== 'personal') {
         e.preventDefault();

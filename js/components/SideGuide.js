@@ -7,17 +7,16 @@
 
 const REALM_SECTIONS = {
   professional: [
-    { id: 'hero-section', label: 'PROFILE', num: '01' },
-    { id: 'skills-section', label: 'SKILLS', num: '02' },
-    { id: 'experience-section', label: 'EXPERIENCE', num: '03' },
-    { id: 'education-section', label: 'EDUCATION', num: '04' },
-    { id: 'honors-section', label: 'HONORS', num: '05' },
-    { id: 'projects-section', label: 'PROJECTS', num: '06' }
+    { id: 'skills-section', label: 'SKILLS', num: '01' },
+    { id: 'experience-section', label: 'EXPERIENCE', num: '02' },
+    { id: 'education-section', label: 'EDUCATION', num: '03' },
+    { id: 'honors-section', label: 'HONORS & CERTS', num: '04' },
+    { id: 'projects-section', label: 'PROJECTS', num: '05' }
   ],
   personal: [
     { id: 'personal-gear', label: 'GEAR & SETUP', num: '01' },
-    { id: 'personal-gaming', label: 'GAMING', num: '02' },
-    { id: 'personal-music', label: 'MUSIC', num: '03' },
+    { id: 'personal-music', label: 'MUSIC', num: '02' },
+    { id: 'personal-gaming', label: 'GAMING', num: '03' },
     { id: 'personal-cinema', label: 'CINEMA & SERIES', num: '04' }
   ]
 };
@@ -70,8 +69,7 @@ export function renderSideGuide(container, initialRealm = 'professional') {
         if (targetEl) {
           setActiveNode(targetId, nodes);
 
-          const header = document.querySelector('.hud-header');
-          const headerOffset = header ? header.offsetHeight + 18 : 80;
+          const headerOffset = 64;
           const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
 
           isNavigating = true;
@@ -153,10 +151,10 @@ export function renderSideGuide(container, initialRealm = 'professional') {
   // Initial render
   renderNodes();
 
-  // Listen to realm changes to switch navigation targets
-  window.addEventListener('portal:realmchange', (e) => {
-    const newRealm = e.detail?.realm || 'professional';
-    if (newRealm !== activeRealm) {
+  // Listen to realm sync events to switch navigation targets
+  window.addEventListener('portal:realmsync', (e) => {
+    const newRealm = e.detail?.realm;
+    if ((newRealm === 'professional' || newRealm === 'personal') && newRealm !== activeRealm) {
       activeRealm = newRealm;
       setTimeout(() => {
         renderNodes();

@@ -1,6 +1,6 @@
 /**
  * Skills & Expertise Component
- * Renders verified technical competencies with tags cleanly positioned below titles
+ * Renders Core Stack and Supporting Domains with symmetric pill grids
  */
 
 export function renderSkills(container, data) {
@@ -20,45 +20,37 @@ export function renderSkills(container, data) {
     yellow: 'text-yellow'
   };
 
-  const categoryIcons = {
-    'ai-deep-learning': 'fa-solid fa-brain',
-    'backend-distributed': 'fa-solid fa-server',
-    'cybersecurity-governance': 'fa-solid fa-shield-halved',
-    'it-processes-hpc': 'fa-solid fa-sitemap'
-  };
+  const coreCategories = skillsCategories.filter(cat => cat.tier === 'core');
+  const supportingCategories = skillsCategories.filter(cat => cat.tier !== 'core');
 
-  const categoriesHtml = skillsCategories.map(cat => {
-    const accentClass = colorToBorderClass[cat.color] || 'cyan-accent';
-    const textClass = colorToTextClass[cat.color] || 'text-cyan';
-    const iconClass = categoryIcons[cat.id] || 'fa-solid fa-code';
+  const renderCategoryCards = (categories, isSupporting = false) =>
+    categories.map(cat => {
+      const accentClass = colorToBorderClass[cat.color] || 'cyan-accent';
+      const textClass = colorToTextClass[cat.color] || 'text-cyan';
 
-    const itemsHtml = cat.skills.map(skill => `
-      <div class="skill-chip">
-        <i class="${skill.icon} skill-chip-icon ${textClass}"></i>
-        <div class="skill-chip-body">
-          <span class="skill-chip-name">${skill.name}</span>
-          <span class="skill-chip-tag">${skill.tag}</span>
-        </div>
-      </div>
-    `).join('');
+      const pillsHtml = cat.skills.map(skill => `
+        <span class="skill-pill${isSupporting ? ' supporting' : ''}">
+          <i class="${skill.icon} ${textClass}" aria-hidden="true"></i>
+          <span>${skill.name}</span>
+        </span>
+      `).join('');
 
-    return `
-      <div class="skill-category-card ${accentClass}">
-        <div>
-          <div class="skill-cat-header">
-            <h3 class="skill-cat-title ${textClass}">
-              <i class="${iconClass}"></i>
-              <span>${cat.title}</span>
-            </h3>
-          </div>
+      return `
+        <div class="skill-category-card${isSupporting ? ' supporting-card' : ''} ${accentClass}">
+          <div>
+            <div class="skill-cat-header">
+              <h3 class="skill-cat-title ${textClass}">
+                <span>${cat.title}</span>
+              </h3>
+            </div>
 
-          <div class="skill-items-list">
-            ${itemsHtml}
+            <div class="skill-pills-grid">
+              ${pillsHtml}
+            </div>
           </div>
         </div>
-      </div>
-    `;
-  }).join('');
+      `;
+    }).join('');
 
   const skillsHtml = `
     <section id="skills-section">
@@ -69,8 +61,16 @@ export function renderSkills(container, data) {
         </div>
       </div>
 
-      <div class="skills-grid">
-        ${categoriesHtml}
+      <div class="skills-tiers">
+        <div class="skills-grid">
+          ${renderCategoryCards(coreCategories)}
+        </div>
+
+        ${supportingCategories.length ? `
+          <div class="skills-grid">
+            ${renderCategoryCards(supportingCategories, true)}
+          </div>
+        ` : ''}
       </div>
     </section>
   `;

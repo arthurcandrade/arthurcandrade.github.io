@@ -9,83 +9,70 @@ export const portfolioData = {
   profile: {
     fullName: "Arthur Cavalcante de Andrade",
     displayName: "ARTHUR_DE_ANDRADE",
-    nodeId: "WHOAMI",
     role: "Software Engineer & AI Researcher",
-    shortRole: "LEAD_ENG / AI_RES",
     location: "Goiânia, GO, Brazil",
-    bio: "Computer Scientist with 4+ years of professional software engineering experience, currently working with Ruby on Rails and Java Spring Boot. Focused on code quality, performance, and automated testing, with a background in architecting AI-driven solutions using LLMs, RAG architecture, and autonomous AI agents to automate workflows and document generation. Holds dual postgraduate specializations in Cybersecurity & Data Governance and in IT Processes & Management, with hands-on experience in AppSec and risk management.",
-    quote: "Building solid, secure, and well-documented systems that bridge cutting-edge AI technologies with robust engineering practices to drive business value.",
     contacts: {
       github: "https://github.com/arthurcandrade",
       githubUser: "arthurcandrade",
       linkedin: "https://linkedin.com/in/arthurdeandrade",
       linkedinUser: "arthurdeandrade",
-      lattes: "https://lattes.cnpq.br/3580910644683656",
-      lattesUser: "3580910644683656",
+      telegram: "https://t.me/arthurdeandrade",
+      telegramUser: "arthurdeandrade",
       email: "arthurcandrade@hotmail.com"
     }
   },
 
-  aiResearchTelemetry: {
-    primaryWebBackend: { label: "PRIMARY WEB ARCHITECTURE", value: "RUBY ON RAILS (MAIN STACK)" },
-    utilityAndAiLang: { label: "PRIMARY UTILITY & AI LANGUAGE", value: "PYTHON (FASTAPI, PYTORCH, NLP)" },
-    enterpriseServices: { label: "ENTERPRISE MICROSERVICES", value: "JAVA SPRING BOOT & DOCKER" },
-    llmEngine: { label: "LLM & RAG ARCHITECTURE", value: "ACTIVE (HYBRID VECTOR RAG)" },
-    diffusionModels: { label: "DIFFUSION & FLOW MATCHING", value: "U-NET / CONTINUOUS FLOWS" },
-    governanceStack: { label: "GOVERNANCE & RISK AUDITING", value: "ISO 31000 / LGPD / GDPR" }
-  },
-
   skillsCategories: [
     {
-      id: "ai-deep-learning",
-      title: "AI, RAG & Deep Learning",
-      color: "magenta",
+      id: "backend-distributed",
+      tier: "core",
+      title: "Backend & Systems",
+      color: "cyan",
       skills: [
-        { name: "LLMs & Hybrid RAG Pipelines", tag: "Generative AI", icon: "fa-solid fa-brain" },
-        { name: "Autonomous AI Agents", tag: "Agentic Systems", icon: "fa-solid fa-robot" },
-        { name: "Diffusion Models & Flow Matching", tag: "Deep Learning", icon: "fa-solid fa-wind" },
-        { name: "U-Net Architectures & Denoising", tag: "Generative Models", icon: "fa-solid fa-wave-square" },
-        { name: "PyTorch & Neural Workflows", tag: "ML Framework", icon: "fa-solid fa-fire" },
-        { name: "Vector Databases & Semantic Retrieval", tag: "Embeddings", icon: "fa-solid fa-database" }
+        { name: "Ruby on Rails", icon: "fa-solid fa-gem" },
+        { name: "Python", icon: "fa-brands fa-python" },
+        { name: "Java / Spring Boot & Go", icon: "fa-brands fa-java" },
+        { name: "PostgreSQL & SQL", icon: "fa-solid fa-database" },
+        { name: "Docker & Containers", icon: "fa-brands fa-docker" },
+        { name: "Automated Testing (TDD)", icon: "fa-solid fa-vial-circle-check" }
       ]
     },
     {
-      id: "backend-distributed",
-      title: "Web Backend & Systems Engineering",
-      color: "cyan",
+      id: "ai-deep-learning",
+      tier: "core",
+      title: "AI & Generative Systems",
+      color: "magenta",
       skills: [
-        { name: "Ruby on Rails (Rails 3+ to Rails 8+)", tag: "Primary Web Stack", icon: "fa-solid fa-gem" },
-        { name: "Python (FastAPI, AsyncIO, Scraping)", tag: "Utility & Core AI", icon: "fa-brands fa-python" },
-        { name: "Java (Spring Boot), Go", tag: "Enterprise Core", icon: "fa-brands fa-java" },
-        { name: "PostgreSQL & SQLite", tag: "Databases", icon: "fa-solid fa-database" },
-        { name: "Docker & Container Workflows", tag: "DevOps", icon: "fa-brands fa-docker" },
-        { name: "Test-Driven Development (TDD / RSpec)", tag: "Quality Assurance", icon: "fa-solid fa-vial-circle-check" }
+        { name: "LLMs & RAG", icon: "fa-solid fa-brain" },
+        { name: "AI Agents", icon: "fa-solid fa-robot" },
+        { name: "Vector Databases", icon: "fa-solid fa-database" },
+        { name: "PyTorch & Deep Learning", icon: "fa-solid fa-fire" },
+        { name: "Diffusion & Flow Matching", icon: "fa-solid fa-wind" },
+        { name: "NLP & Neural Architectures", icon: "fa-solid fa-wave-square" }
       ]
     },
     {
       id: "cybersecurity-governance",
-      title: "Cybersecurity & Data Governance",
+      tier: "supporting",
+      title: "Cybersecurity & Governance",
       color: "green",
       skills: [
-        { name: "ISO 31000 Risk Management", tag: "Risk Methodology", icon: "fa-solid fa-shield-halved" },
-        { name: "Data Governance & LGPD / GDPR", tag: "Legal Compliance", icon: "fa-solid fa-scale-balanced" },
-        { name: "AppSec & Secure SDLC (SSDLC)", tag: "Defensive Coding", icon: "fa-solid fa-lock" },
-        { name: "Penetration Testing & Burp Suite", tag: "Auditing & CTFs", icon: "fa-solid fa-bug-slash" },
-        { name: "Security Compliance & Auditing", tag: "Governance", icon: "fa-solid fa-clipboard-check" },
-        { name: "Cryptographic Protocols & Hashing", tag: "Applied Security", icon: "fa-solid fa-key" }
+        { name: "Risk Management & Auditing", icon: "fa-solid fa-shield-halved" },
+        { name: "Data Governance & Privacy", icon: "fa-solid fa-scale-balanced" },
+        { name: "AppSec & Secure SDLC", icon: "fa-solid fa-lock" },
+        { name: "Pentesting & Cryptography", icon: "fa-solid fa-bug-slash" }
       ]
     },
     {
       id: "it-processes-hpc",
-      title: "IT Processes, Management & HPC",
+      tier: "supporting",
+      title: "IT Management & Research",
       color: "yellow",
       skills: [
-        { name: "IT Processes & Strategy (ITIL / COBIT)", tag: "IT Management", icon: "fa-solid fa-sitemap" },
-        { name: "High-Performance Computing (CUDA C/C++)", tag: "Parallel Computing", icon: "fa-solid fa-microchip" },
-        { name: "Graph Theory & Combinatorics (CNPq)", tag: "Algorithms", icon: "fa-solid fa-diagram-project" },
-        { name: "Cross-Functional Team Guidance", tag: "Technical Leadership", icon: "fa-solid fa-users-gear" },
-        { name: "GitLab, GitHub & Bitbucket", tag: "Version Control", icon: "fa-brands fa-git-alt" },
-        { name: "Linux & Windows Environments", tag: "Operating Systems", icon: "fa-brands fa-linux" }
+        { name: "IT Governance & Processes", icon: "fa-solid fa-sitemap" },
+        { name: "HPC & Parallel Computing", icon: "fa-solid fa-microchip" },
+        { name: "Graph Theory & Algorithms", icon: "fa-solid fa-diagram-project" },
+        { name: "CI/CD & Distributed Systems", icon: "fa-solid fa-code-branch" }
       ]
     }
   ],
@@ -286,7 +273,6 @@ export const portfolioData = {
     gear: {
       id: "personal-gear",
       title: "Workstation & Hardware",
-      badge: "HARDWARE DEPLOYED",
       description: "Compact setup built for portability. I run my dev environment on Linux via WSL2 on Windows, with plans to add a second laptop to keep them separated.",
       items: [
         {
@@ -318,7 +304,6 @@ export const portfolioData = {
     gaming: {
       id: "personal-gaming",
       title: "Gaming Telemetry",
-      badge: "STEAM NODE",
       steamUrl: "https://steamcommunity.com/id/Kaizenhauer",
       description: "Gamer who enjoys open-world RPGs, grand strategy and turn-based games, atmospheric roguelikes, and competitive systems.",
       recommendedGames: [
@@ -371,7 +356,6 @@ export const portfolioData = {
     music: {
       id: "personal-music",
       title: "Music & Creation",
-      badge: "MUSIC ENTHUSIAST",
       spotifyUrl: "https://open.spotify.com/user/12163317381",
       description: "Music enthusiast who enjoys playing electric guitar, crafting beats, and experimenting in FL Studio across styles like Cloud Rap, R&B, Punk Rock, and Indie Rock as a casual creative hobby.",
       studioGear: [
@@ -408,7 +392,6 @@ export const portfolioData = {
     cinema: {
       id: "personal-cinema",
       title: "Cinema & Series",
-      badge: "MEDIA STREAM",
       description: "Appreciation for nuanced storytelling, complex character arcs, atmospheric world-building, and moral ambiguity. Drawn to cyberpunk dystopias, neo-noir crime sagas exploring power dynamics, and dark psychological narratives with existential weight across cinema, television, and anime.",
       topMovies: [
         { rank: 1, title: "Blade Runner", image: "https://m.media-amazon.com/images/M/MV5BOWQ4YTBmNTQtMDYxMC00NGFjLTkwOGQtNzdhNmY1Nzc1MzUxXkEyXkFqcGc@._V1_QL75_UX380_CR0,2,380,562_.jpg" },
