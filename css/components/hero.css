@@ -88,7 +88,7 @@
 /* Contact Links Bar */
 .hero-contacts-bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 0.75rem;
   margin-top: 0.25rem;
 }
